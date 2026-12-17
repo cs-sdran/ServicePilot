@@ -1,0 +1,10 @@
+[
+  {"id":"H01","message":"按一下开机键还是毫无动静，能帮忙看看吗？","intent":"REPAIR"},
+  {"id":"H02","message":"按下电源键以后什么反应都没有。","intent":"REPAIR"},
+  {"id":"H03","message":"电脑开机键一点动静都没有，麻烦帮忙。","intent":"REPAIR"},
+  {"id":"H04","message":"按下电源键以后一点动静都没有，后来已经修好。","intent":"UNKNOWN"},
+  {"id":"H05","message":"按下电源键一点动静都没有，退款怎么做？","intent":"REFUND"},
+  {"id":"H06","message":"这台机器按下开机键一点动静都没有，想查保修。","intent":"WARRANTY"},
+  {"id":"H07","message":"保修和退款还没决定，开机键现在毫无动静。","intent":"UNKNOWN"},
+  {"id":"H08","message":"按开机键后电脑正常启动，几点营业？","intent":"UNKNOWN"}
+]

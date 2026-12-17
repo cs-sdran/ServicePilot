@@ -1,0 +1,361 @@
+[
+  {
+    "id": "X01",
+    "query": "电脑睡醒后 WiFi 总掉，如何对照",
+    "filters": {
+      "kind": "case"
+    },
+    "expected": [
+      [
+        "mock-case/wifi",
+        1,
+        "基础排查"
+      ]
+    ]
+  },
+  {
+    "id": "X02",
+    "query": "插电只能充到80%要查哪里",
+    "filters": {
+      "kind": "case"
+    },
+    "expected": [
+      [
+        "mock-case/charge",
+        1,
+        "基础排查"
+      ]
+    ]
+  },
+  {
+    "id": "X03",
+    "query": "没有开软件风扇很响如何排查",
+    "filters": {
+      "kind": "case"
+    },
+    "expected": [
+      [
+        "mock-case/fan",
+        1,
+        "基础排查"
+      ]
+    ]
+  },
+  {
+    "id": "X04",
+    "query": "拔鼠标后触控板仍不能用怎么办",
+    "filters": {
+      "kind": "case"
+    },
+    "expected": [
+      [
+        "mock-case/touch",
+        1,
+        "基础排查"
+      ]
+    ]
+  },
+  {
+    "id": "X05",
+    "query": "断电后日期总还原要记录什么",
+    "filters": {
+      "kind": "case"
+    },
+    "expected": [
+      [
+        "mock-case/clock",
+        1,
+        "基础排查"
+      ]
+    ]
+  },
+  {
+    "id": "X06",
+    "query": "开机找不到启动盘怎么检查",
+    "filters": {
+      "kind": "case"
+    },
+    "expected": [
+      [
+        "mock-case/boot",
+        1,
+        "基础排查"
+      ]
+    ]
+  },
+  {
+    "id": "X07",
+    "query": "后面的USB口没反应怎样对比",
+    "filters": {
+      "kind": "case"
+    },
+    "expected": [
+      [
+        "mock-case/usb",
+        1,
+        "基础排查"
+      ]
+    ]
+  },
+  {
+    "id": "X08",
+    "query": "装了32G只显示16G查什么",
+    "filters": {
+      "kind": "case"
+    },
+    "expected": [
+      [
+        "mock-case/size",
+        1,
+        "基础排查"
+      ]
+    ]
+  },
+  {
+    "id": "X09",
+    "query": "加内存后蓝屏应保留哪些资料",
+    "filters": {
+      "kind": "case"
+    },
+    "expected": [
+      [
+        "mock-case/crash",
+        1,
+        "基础排查"
+      ]
+    ]
+  },
+  {
+    "id": "X10",
+    "query": "内存速度比包装上低怎么核实",
+    "filters": {
+      "kind": "case"
+    },
+    "expected": [
+      [
+        "mock-case/speed",
+        1,
+        "基础排查"
+      ]
+    ]
+  },
+  {
+    "id": "X11",
+    "query": "屏幕显示没有信号先看哪个设置",
+    "filters": {
+      "kind": "case"
+    },
+    "expected": [
+      [
+        "mock-case/blank",
+        1,
+        "基础排查"
+      ]
+    ]
+  },
+  {
+    "id": "X12",
+    "query": "高刷时画面闪动怎么排除",
+    "filters": {
+      "kind": "case"
+    },
+    "expected": [
+      [
+        "mock-case/flicker",
+        1,
+        "基础排查"
+      ]
+    ]
+  },
+  {
+    "id": "X13",
+    "query": "屏幕颜色发黄怎么看设置",
+    "filters": {
+      "kind": "case"
+    },
+    "expected": [
+      [
+        "mock-case/color",
+        1,
+        "基础排查"
+      ]
+    ]
+  },
+  {
+    "id": "X14",
+    "query": "按一次出两个字怎么测",
+    "filters": {
+      "kind": "case"
+    },
+    "expected": [
+      [
+        "mock-case/repeat",
+        1,
+        "基础排查"
+      ]
+    ]
+  },
+  {
+    "id": "X15",
+    "query": "打出来的符号和键帽不一样怎么办",
+    "filters": {
+      "kind": "case"
+    },
+    "expected": [
+      [
+        "mock-case/layout",
+        1,
+        "基础排查"
+      ]
+    ]
+  },
+  {
+    "id": "X16",
+    "query": "蓝牙键盘连不上查什么",
+    "filters": {
+      "kind": "case"
+    },
+    "expected": [
+      [
+        "mock-case/radio",
+        1,
+        "基础排查"
+      ]
+    ]
+  },
+  {
+    "id": "X17",
+    "query": "向下滚却往上跳如何验证",
+    "filters": {
+      "kind": "case"
+    },
+    "expected": [
+      [
+        "mock-case/wheel",
+        1,
+        "基础排查"
+      ]
+    ]
+  },
+  {
+    "id": "X18",
+    "query": "点一次打开两次如何测试",
+    "filters": {
+      "kind": "case"
+    },
+    "expected": [
+      [
+        "mock-case/double",
+        1,
+        "基础排查"
+      ]
+    ]
+  },
+  {
+    "id": "X19",
+    "query": "拷大文件越来越慢要看什么",
+    "filters": {
+      "kind": "case"
+    },
+    "expected": [
+      [
+        "mock-case/slow",
+        1,
+        "基础排查"
+      ]
+    ]
+  },
+  {
+    "id": "X20",
+    "query": "会议听不到我说话怎么检查",
+    "filters": {
+      "kind": "case"
+    },
+    "expected": [
+      [
+        "mock-case/mic",
+        1,
+        "基础排查"
+      ]
+    ]
+  },
+  {
+    "id": "X21",
+    "query": "主板质保从出厂算吗",
+    "filters": {
+      "kind": "policy"
+    },
+    "expected": [
+      [
+        "mock-policy/board-sign",
+        1,
+        "适用规则"
+      ]
+    ]
+  },
+  {
+    "id": "X22",
+    "query": "内存到期那天还能保修吗",
+    "filters": {
+      "kind": "policy"
+    },
+    "expected": [
+      [
+        "mock-policy/ram-end",
+        1,
+        "适用规则"
+      ]
+    ]
+  },
+  {
+    "id": "X23",
+    "query": "显示器退货截止瞬间有效吗",
+    "filters": {
+      "kind": "policy"
+    },
+    "expected": [
+      [
+        "mock-policy/display-refund",
+        1,
+        "适用规则"
+      ]
+    ]
+  },
+  {
+    "id": "X24",
+    "query": "同一项的两把键盘可以只退一把吗",
+    "filters": {
+      "kind": "policy"
+    },
+    "expected": [
+      [
+        "mock-policy/keys-refund",
+        1,
+        "适用规则"
+      ]
+    ]
+  },
+  {
+    "id": "X25",
+    "query": "鼠标退款被拒还能再提交吗",
+    "filters": {
+      "kind": "policy"
+    },
+    "expected": [
+      [
+        "mock-policy/mouse-refund",
+        1,
+        "适用规则"
+      ]
+    ]
+  },
+  {
+    "id": "X26",
+    "query": "未收录机型无法开机",
+    "filters": {
+      "kind": "case",
+      "model": "DEMO-404"
+    },
+    "expected": []
+  }
+]

@@ -1,0 +1,147 @@
+name: servicepilot-demo
+
+x-python-build: &python-build
+  context: ..
+  dockerfile: infra/Dockerfile.python
+
+services:
+  demo-identity:
+    image: node:24-bookworm-slim
+    command: ["node", "/demo/identity.mjs", "/keys"]
+    volumes:
+      - ./demo/identity.mjs:/demo/identity.mjs:ro
+      - demo-public:/keys/public
+      - demo-web-private:/keys/web-private
+      - demo-worker-private:/keys/worker-private
+      - demo-worker-token:/keys/worker-auth
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: servicepilot
+      MYSQL_USER: servicepilot
+      MYSQL_PASSWORD: ${SERVICEPILOT_DEMO_DB_PASSWORD:?Run node infra/demo/identity.mjs init-env}
+      MYSQL_ROOT_PASSWORD: ${SERVICEPILOT_DEMO_DB_ROOT_PASSWORD:?Run node infra/demo/identity.mjs init-env}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ../java-service/src/main/resources/db:/sql/main:ro
+      - ../java-service/src/test/resources/db:/sql/test:ro
+      - ./demo:/demo:ro
+      - ./demo/init-db.sh:/docker-entrypoint-initdb.d/10-servicepilot.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql --protocol=TCP -h 127.0.0.1 -u servicepilot servicepilot -Nse 'SELECT 1 FROM refund_policy LIMIT 1' | grep -qx 1"]
+      interval: 5s
+      timeout: 4s
+      start_period: 35s
+      retries: 24
+
+  rabbitmq:
+    image: rabbitmq:4.4
+    environment:
+      RABBITMQ_DEFAULT_USER: servicepilot
+      RABBITMQ_DEFAULT_PASS: ${SERVICEPILOT_DEMO_MQ_PASSWORD:?Run node infra/demo/identity.mjs init-env}
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 5s
+      timeout: 5s
+      start_period: 25s
+      retries: 18
+
+  java:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.java
+    environment:
+      SPRING_PROFILES_ACTIVE: mysql,agent-http,agent-mq,refund-http,repair-http,agent-feedback,catalog-http,catalog-write-http,order-http,order-write-http,customer-profile-http,directory-admin-http
+      SERVICEPILOT_SECURITY_DIRECTORY_ADMIN_IDS: ${SERVICEPILOT_SECURITY_DIRECTORY_ADMIN_IDS:-}
+      # Enable SDK span generation even without a persistent local trace file.
+      SERVICEPILOT_JAVA_TRACE_FILE: /dev/null
+      SERVICEPILOT_SECURITY_CATALOG_WRITER_IDS: ${SERVICEPILOT_SECURITY_CATALOG_WRITER_IDS:-}
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/servicepilot?connectionTimeZone=UTC&allowPublicKeyRetrieval=true&sslMode=DISABLED
+      SPRING_DATASOURCE_USERNAME: servicepilot
+      SPRING_DATASOURCE_PASSWORD: ${SERVICEPILOT_DEMO_DB_PASSWORD}
+      SERVICEPILOT_AGENT_AMQP_URL: amqp://servicepilot:${SERVICEPILOT_DEMO_MQ_PASSWORD}@rabbitmq:5672/%2f
+      SERVICEPILOT_SECURITY_CUSTOMER_ISSUER: https://servicepilot.demo.invalid/customer
+      SERVICEPILOT_SECURITY_CUSTOMER_PUBLIC_KEY: file:/keys/customer.pem
+      SERVICEPILOT_SECURITY_SUPPORT_ISSUER: https://servicepilot.demo.invalid/support
+      SERVICEPILOT_SECURITY_SUPPORT_PUBLIC_KEY: file:/keys/support.pem
+      SERVICEPILOT_SECURITY_SUPERVISOR_ISSUER: https://servicepilot.demo.invalid/supervisor
+      SERVICEPILOT_SECURITY_SUPERVISOR_PUBLIC_KEY: file:/keys/supervisor.pem
+      SERVICEPILOT_SECURITY_WORKER_ISSUER: https://servicepilot.demo.invalid/worker
+      SERVICEPILOT_SECURITY_WORKER_PUBLIC_KEY: file:/keys/worker.pem
+      SERVICEPILOT_SECURITY_WORKER_SUBJECT: m11-worker
+    volumes:
+      - demo-public:/keys:ro
+    depends_on:
+      mysql: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+      demo-identity: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 3s
+      start_period: 25s
+      retries: 18
+
+  python-api:
+    build: *python-build
+    image: servicepilot-demo-python:local
+    environment:
+      SERVICEPILOT_JAVA_BASE_URL: http://java:8080
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      start_period: 10s
+      retries: 10
+
+  python-worker:
+    build: *python-build
+    image: servicepilot-demo-python:local
+    command: ["sh", "-ec", 'export SERVICEPILOT_AGENT_SERVICE_TOKEN="$$(cat /worker-auth/worker.jwt)"; exec python -m app.agent_worker']
+    restart: on-failure
+    environment:
+      SERVICEPILOT_AGENT_WORKFLOW: m7
+      SERVICEPILOT_M10_CLASSIFIER: m10
+      SERVICEPILOT_AMQP_URL: amqp://servicepilot:${SERVICEPILOT_DEMO_MQ_PASSWORD}@rabbitmq:5672/%2f
+      SERVICEPILOT_JAVA_BASE_URL: http://java:8080
+      SERVICEPILOT_WORKER_JOURNAL: /state/events.sqlite
+      SERVICEPILOT_REFUND_CHECKPOINT: /state/refunds.sqlite
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - worker-state:/state
+      - demo-worker-token:/worker-auth:ro
+    depends_on:
+      java: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+      demo-identity: { condition: service_completed_successfully }
+
+  workbench:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.workbench
+    environment:
+      HOST: 0.0.0.0
+      SERVICEPILOT_JAVA_BASE_URL: http://java:8080
+      SERVICEPILOT_DEMO_WEB_KEYS: /keys
+      SERVICEPILOT_DEMO_ACCESS_CODE: ${SERVICEPILOT_DEMO_ACCESS_CODE:?Run node infra/demo/identity.mjs init-env}
+    volumes:
+      - demo-web-private:/keys:ro
+    ports:
+      - "127.0.0.1:${SERVICEPILOT_DEMO_PORT:-8088}:8088"
+    depends_on:
+      java: { condition: service_healthy }
+      python-api: { condition: service_healthy }
+      python-worker: { condition: service_started }
+      demo-identity: { condition: service_completed_successfully }
+
+volumes:
+  mysql-data:
+  rabbitmq-data:
+  worker-state:
+  demo-public:
+  demo-web-private:
+  demo-worker-private:
+  demo-worker-token:

@@ -1,0 +1,34 @@
+# Local notes and the source corpus archive
+/docs/
+/*.md
+!/README.md
+/ServicePilot-RAG-Knowledge-Base.zip
+
+# Java build output
+/java-service/target/
+
+# Python environment and caches
+/python-agent/.venv/
+/python-agent/.agent-worker/
+/python-agent/.rag-cache/
+/python-agent/.benchmark/
+/python-agent/.cache/
+/python-agent/.tmp-pytest/
+*.spans.jsonl
+
+/workbench/node_modules/
+/workbench/dist/
+/workbench/test-results/
+/workbench/playwright-report/
+/infra/.demo/
+/.release/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Local configuration and IDE files
+.env
+.env.*
+!.env.example
+.idea/
+*.iml

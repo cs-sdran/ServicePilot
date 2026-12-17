@@ -1,0 +1,18 @@
+[
+  {"case_id":"W01","message":"买的键盘还能保修吗？","expected_intent":"WARRANTY","expected_next_step":"CHECK_WARRANTY"},
+  {"case_id":"W02","message":"这个显示器的保修是从下单还是签收开始算？","expected_intent":"WARRANTY","expected_next_step":"CHECK_WARRANTY"},
+  {"case_id":"W03","message":"我的电脑用了快一年，想确认质保到哪一天。","expected_intent":"WARRANTY","expected_next_step":"CHECK_WARRANTY"},
+  {"case_id":"W04","message":"电脑有时黑屏，我先只想确认这台还在不在保修期。","expected_intent":"WARRANTY","expected_next_step":"CHECK_WARRANTY"},
+  {"case_id":"R01","message":"电脑开不了机，想送修。","expected_intent":"REPAIR","expected_next_step":"COLLECT_REPAIR_DETAILS"},
+  {"case_id":"R02","message":"耳机左边没声音，怎么排查？","expected_intent":"REPAIR","expected_next_step":"COLLECT_REPAIR_DETAILS"},
+  {"case_id":"R03","message":"鼠标按键失灵，能帮我安排检测吗？","expected_intent":"REPAIR","expected_next_step":"COLLECT_REPAIR_DETAILS"},
+  {"case_id":"R04","message":"先帮我申请维修这台显示器，保修期限之后再问。","expected_intent":"REPAIR","expected_next_step":"COLLECT_REPAIR_DETAILS"},
+  {"case_id":"F01","message":"这个键盘不想要了，能退货退款吗？","expected_intent":"REFUND","expected_next_step":"COLLECT_REFUND_DETAILS"},
+  {"case_id":"F02","message":"我是来申请退款的，商品已经收到了。","expected_intent":"REFUND","expected_next_step":"COLLECT_REFUND_DETAILS"},
+  {"case_id":"F03","message":"电脑开不了机，我决定不修了，请帮我退款。","expected_intent":"REFUND","expected_next_step":"COLLECT_REFUND_DETAILS"},
+  {"case_id":"F04","message":"显示器已经签收六天，现在申请退款还来得及吗？","expected_intent":"REFUND","expected_next_step":"COLLECT_REFUND_DETAILS"},
+  {"case_id":"U01","message":"你好，我想问个事。","expected_intent":"UNKNOWN","expected_next_step":"ASK_FOR_CLARIFICATION"},
+  {"case_id":"U02","message":"你们今天几点上班？","expected_intent":"UNKNOWN","expected_next_step":"ASK_FOR_CLARIFICATION"},
+  {"case_id":"U03","message":"这个怎么弄？","expected_intent":"UNKNOWN","expected_next_step":"ASK_FOR_CLARIFICATION"},
+  {"case_id":"U04","message":"我在考虑维修还是退款，想同时了解两边的流程，暂时没决定。","expected_intent":"UNKNOWN","expected_next_step":"ASK_FOR_CLARIFICATION"}
+]

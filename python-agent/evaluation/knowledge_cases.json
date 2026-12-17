@@ -1,0 +1,21 @@
+[
+  {"id":"W01","query":"DEMO-14 签收两个月后问保多久，2025年12月签收的期限是多少？","filters":{"kind":"policy","model":"DEMO-14","signed_on":"2025-12-31"},"expected":[["mock-policy/w-demo14/v1",1,"保修期限"]]},
+  {"id":"W02","query":"这一款笔记本从收下那天算，能保多长时间？","filters":{"kind":"policy","model":"DEMO-14","signed_on":"2026-01-01"},"expected":[["mock-policy/w-demo14/v2",2,"保修期限"]]},
+  {"id":"W03","query":"保修到期那天提交还来得及吗？","filters":{"source_ref":"mock-policy/w-demo14/v1","version":1},"expected":[["mock-policy/w-demo14/v1",1,"保修起算与到期日"]]},
+  {"id":"W04","query":"手册说法和系统查到的保修规则对不上怎么办？","filters":{"source_ref":"mock-policy/w-demo14/v2","version":2},"expected":[["mock-policy/w-demo14/v2",2,"版本匹配与最终判定"]]},
+  {"id":"F01","query":"我签收后第七天同一时刻提交退款，会不会已经超过截止时间？","expected":[["mock-policy/refund/v1",1,"申请时限"]]},
+  {"id":"F02","query":"如果后台找不到适用的退款期限配置，还能创建申请吗？","expected":[["mock-policy/refund/v1",1,"资格校验与配置读取"]]},
+  {"id":"F03","query":"上次退款没批下来，我能不能再提一次，旧记录还在吗？","expected":[["mock-policy/refund/v1",1,"重复申请与审批状态"]]},
+  {"id":"F04","query":"订单项买了三件东西，只想退同一条明细里的一件行吗？","expected":[["mock-policy/refund/v1",1,"申请范围"]]},
+  {"id":"R01","query":"一个订单项有两台笔记本，我可以用一张维修申请把两台一起送修吗？","expected":[["mock-policy/repair/v1",1,"申请单位"]]},
+  {"id":"R02","query":"创建维修工单前应向客户展示哪些内容，必须先让他确认吗？","expected":[["mock-policy/repair/v1",1,"建单前的信息展示"],["mock-policy/repair/v1",1,"客户确认"]]},
+  {"id":"R03","query":"维修建单请求超时了，第二次提交要换幂等键吗？","expected":[["mock-policy/repair/v1",1,"工单创建与幂等重试"]]},
+  {"id":"M01","query":"笔记本挂着扩展坞和 USB 设备，怎么确认这些配件是不是影响启动？","filters":{"kind":"manual","model":"DEMO-14"},"expected":[["mock-manual/demo14",1,"移除外接设备"]]},
+  {"id":"M02","query":"鼠标左键经常点半天没反应，该先检查什么？","filters":{"kind":"manual","model":"DEMO-MOUSE"},"expected":[["mock-manual/demo-mouse",1,"按键异常的基础排查"]]},
+  {"id":"C01","query":"DEMO-14 摁下启动按钮完全没有动静，需要记录哪些现象？","filters":{"kind":"case"},"expected":[["mock-case/demo14-no-power",1,"可以观察和补充的信号"]]},
+  {"id":"C02","query":"USB 鼠标不时停一下，我可以怎么逐步检查接口和表面？","filters":{"kind":"case"},"expected":[["mock-case/demo-mouse-intermittent",1,"逐项排查"]]},
+  {"id":"C03","query":"鼠标问题换了接口还发生，什么时候不要继续自己试而是送售后？","filters":{"kind":"case","model":"DEMO-MOUSE"},"expected":[["mock-case/demo-mouse-intermittent",1,"升级售后的条件"]]},
+  {"id":"N01","query":"DEMO-14 保修期限","filters":{"source_ref":"mock-policy/w-demo14/v1","version":1,"signed_on":"2026-02-01"},"expected":[]},
+  {"id":"N02","query":"乌拉圭首都是哪里？","expected":[]},
+  {"id":"N03","query":"DEMO-14 保修期多久","filters":{"source_ref":"mock-policy/w-demo14/v3","version":3},"expected":[]}
+]

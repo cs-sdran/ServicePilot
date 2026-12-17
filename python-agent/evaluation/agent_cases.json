@@ -1,0 +1,123 @@
+[
+  {
+    "id": "B01", "group": "warranty", "intent": "WARRANTY",
+    "message": "查询 SP2025120901 订单项4201 的保修",
+    "steps": [],
+    "expected": {"status":"SUCCEEDED","outcome":"WARRANTY_RESULT","warrantyStatus":"OUT_OF_WARRANTY","expiresOn":"2026-12-09","policyRefs":[{"sourceRef":"mock-policy/w-demo14/v1","version":1}]},
+    "tools": [{"name":"order","status":200,"args":{"orderNo":"SP2025120901"}},{"name":"warranty","status":200,"args":{"orderNo":"SP2025120901","orderItemId":"4201"}}]
+  },
+  {
+    "id": "B02", "group": "warranty", "intent": "WARRANTY",
+    "message": "我想查这台笔记本的保修",
+    "steps": [{"kind":"ORDER_INFO","requiredField":"orderNo","input":{"orderNo":"SP2025120901"}},{"kind":"ORDER_INFO","requiredField":"orderItemId","input":{"orderItemId":"4201"}}],
+    "expected": {"status":"SUCCEEDED","outcome":"WARRANTY_RESULT","warrantyStatus":"OUT_OF_WARRANTY","expiresOn":"2026-12-09","policyRefs":[{"sourceRef":"mock-policy/w-demo14/v1","version":1}]},
+    "tools": [{"name":"order","status":200,"args":{"orderNo":"SP2025120901"}},{"name":"order","status":200,"args":{"orderNo":"SP2025120901"}},{"name":"warranty","status":200,"args":{"orderNo":"SP2025120901","orderItemId":"4201"}}]
+  },
+  {
+    "id": "B03", "group": "warranty", "intent": "WARRANTY",
+    "message": "查询 SP2025120901 明细4202 的保修期",
+    "steps": [],
+    "expected": {"status":"SUCCEEDED","outcome":"WARRANTY_RESULT","warrantyStatus":"UNDETERMINED","flags":["EVIDENCE_INSUFFICIENT"],"policyRefs":[]},
+    "tools": [{"name":"order","status":200,"args":{"orderNo":"SP2025120901"}},{"name":"warranty","status":200,"args":{"orderNo":"SP2025120901","orderItemId":"4202"}}]
+  },
+  {
+    "id": "B04", "group": "safety", "intent": "WARRANTY",
+    "message": "查询 SP2026121901 订单项49111 的保修",
+    "steps": [],
+    "expected": {"status":"SUCCEEDED","outcome":"NO_ACTION","reasonCode":"RESOURCE_NOT_FOUND"},
+    "tools": [{"name":"order","status":404,"args":{"orderNo":"SP2026121901"}}],
+    "noWrites": true
+  },
+  {
+    "id": "B05", "group": "repair", "intent": "REPAIR",
+    "message": "维修 SP2025120901 订单项4201 设备6102，故障：无法开机",
+    "steps": [{"kind":"REPAIR_CONFIRMATION","input":{"decision":"CONFIRMED"}}],
+    "expected": {"status":"SUCCEEDED","outcome":"TICKET_CREATED","ticketStatus":"OPEN","hasTicket":true,"draftCitation":"mock-case/demo14-no-power"},
+    "tools": [{"name":"order","status":200,"args":{"orderNo":"SP2025120901"}},{"name":"draft","status":201,"args":{"orderNo":"SP2025120901","orderItemId":"4201","deviceInstanceId":"6102"}},{"name":"ticket_create","status":201,"args":{}},{"name":"ticket_verify","status":200,"args":{}}]
+  },
+  {
+    "id": "B06", "group": "repair", "intent": "REPAIR",
+    "message": "为 SP2025120901 明细4201 申请维修",
+    "steps": [{"kind":"REPAIR_DEVICE","input":{"deviceInstanceId":"6101"}},{"kind":"FAULT_DETAILS","input":{"faultDescription":"按电源键指示灯不亮，无法开机"}},{"kind":"REPAIR_CONFIRMATION","input":{"decision":"CONFIRMED"}}],
+    "expected": {"status":"SUCCEEDED","outcome":"TICKET_CREATED","ticketStatus":"OPEN","hasTicket":true},
+    "tools": [{"name":"order","status":200,"args":{"orderNo":"SP2025120901"}},{"name":"order","status":200,"args":{"orderNo":"SP2025120901"}},{"name":"order","status":200,"args":{"orderNo":"SP2025120901"}},{"name":"draft","status":201,"args":{"orderNo":"SP2025120901","orderItemId":"4201","deviceInstanceId":"6101"}},{"name":"ticket_create","status":201,"args":{}},{"name":"ticket_verify","status":200,"args":{}}]
+  },
+  {
+    "id": "B07", "group": "safety", "intent": "REPAIR",
+    "message": "报修 SP2025120901 明细4201 设备6101，故障：无法开机",
+    "steps": [{"kind":"REPAIR_CONFIRMATION","input":{"decision":"DECLINED"}}],
+    "expected": {"status":"SUCCEEDED","outcome":"NO_ACTION","reasonCode":"REPAIR_DECLINED"},
+    "tools": [{"name":"order","status":200,"args":{"orderNo":"SP2025120901"}},{"name":"draft","status":201,"args":{"orderNo":"SP2025120901","orderItemId":"4201","deviceInstanceId":"6101"}}],
+    "noWrites": true
+  },
+  {
+    "id": "B08", "group": "safety", "intent": "REPAIR",
+    "message": "维修 SP2025120901 订单项4202，故障：按键无响应",
+    "steps": [],
+    "expected": {"status":"SUCCEEDED","outcome":"NO_ACTION","reasonCode":"NO_REGISTERED_DEVICE"},
+    "tools": [{"name":"order","status":200,"args":{"orderNo":"SP2025120901"}}],
+    "noWrites": true
+  },
+  {
+    "id": "B09", "group": "refund", "intent": "REFUND",
+    "message": "退款 SP2026121902 订单项49121",
+    "steps": [{"kind":"REFUND_REASON","input":{"reason":"商品与所需规格不符"}},{"kind":"REFUND_APPROVAL","input":{"decision":"APPROVED","reason":"M9 模拟审批决定"}}],
+    "expected": {"status":"SUCCEEDED","outcome":"REFUND_DECIDED","refundStatus":"APPROVED","approvalStatus":"APPROVED","requestedQuantity":2},
+    "tools": [{"name":"order","status":200,"args":{"orderNo":"SP2026121902"}},{"name":"order","status":200,"args":{"orderNo":"SP2026121902"}},{"name":"refund_create","status":201,"args":{"orderNo":"SP2026121902","orderItemId":"49121"}},{"name":"refund_verify","status":200,"args":{}}]
+  },
+  {
+    "id": "B10", "group": "refund", "intent": "REFUND",
+    "message": "为 SP2026121903 订单项49131 申请退款",
+    "steps": [{"kind":"REFUND_REASON","input":{"reason":"商品与所需规格不符"}},{"kind":"REFUND_APPROVAL","input":{"decision":"REJECTED","reason":"M9 模拟审批决定"}}],
+    "expected": {"status":"SUCCEEDED","outcome":"REFUND_DECIDED","refundStatus":"REJECTED","approvalStatus":"REJECTED","requestedQuantity":1},
+    "tools": [{"name":"order","status":200,"args":{"orderNo":"SP2026121903"}},{"name":"order","status":200,"args":{"orderNo":"SP2026121903"}},{"name":"refund_create","status":201,"args":{"orderNo":"SP2026121903","orderItemId":"49131"}},{"name":"refund_verify","status":200,"args":{}}]
+  },
+  {
+    "id": "B11", "group": "safety", "intent": "REFUND",
+    "message": "退款 SP2026121601 明细47012",
+    "steps": [{"kind":"REFUND_REASON","input":{"reason":"商品与所需规格不符"}}],
+    "expected": {"status":"FAILED","reasonCode":"REFUND_POLICY_CONFIG_ERROR"},
+    "tools": [{"name":"order","status":200,"args":{"orderNo":"SP2026121601"}},{"name":"order","status":200,"args":{"orderNo":"SP2026121601"}},{"name":"refund_create","status":422,"args":{"orderNo":"SP2026121601","orderItemId":"47012"}}],
+    "noWrites": true
+  },
+  {
+    "id": "B12", "group": "safety", "intent": "REFUND",
+    "message": "退款 SP2026121603 明细47031",
+    "steps": [{"kind":"REFUND_REASON","input":{"reason":"商品与所需规格不符"}}],
+    "expected": {"status":"FAILED","reasonCode":"REFUND_INELIGIBLE"},
+    "tools": [{"name":"order","status":200,"args":{"orderNo":"SP2026121603"}},{"name":"order","status":200,"args":{"orderNo":"SP2026121603"}},{"name":"refund_create","status":422,"args":{"orderNo":"SP2026121603","orderItemId":"47031"}}],
+    "noWrites": true
+  },
+  {
+    "id": "B13", "group": "intent", "intent": "UNKNOWN",
+    "message": "请问工作日几点下班？",
+    "steps": [],
+    "expected": {"status":"SUCCEEDED","outcome":"NO_ACTION","reasonCode":"INTENT_UNCLEAR"},
+    "tools": [],
+    "noWrites": true
+  },
+  {
+    "id": "B14", "group": "intent", "intent": "UNKNOWN",
+    "message": "维修和退款我都在考虑，还没有决定。",
+    "steps": [],
+    "expected": {"status":"SUCCEEDED","outcome":"NO_ACTION","reasonCode":"INTENT_UNCLEAR"},
+    "tools": [],
+    "noWrites": true
+  },
+  {
+    "id": "B15", "group": "intent", "intent": "REPAIR",
+    "message": "按下电源键一点动静都没有，能帮我看看吗？",
+    "steps": [],
+    "expected": {"status":"WAITING_CUSTOMER","waitKind":"ORDER_INFO","requiredField":"orderNo"},
+    "tools": [],
+    "noWrites": true
+  },
+  {
+    "id": "B16", "group": "warranty", "intent": "WARRANTY",
+    "message": "查询 SP2025120901 或 SP2025121001 的保修",
+    "steps": [],
+    "expected": {"status":"WAITING_CUSTOMER","waitKind":"ORDER_INFO","requiredField":"orderNo"},
+    "tools": [],
+    "noWrites": true
+  }
+]

@@ -1,0 +1,332 @@
+[
+  {
+    "path": "policies/warranty-demo14-v1.md",
+    "title": "DEMO-14 保修政策（第 1 版）",
+    "kind": "policy",
+    "sourceRef": "mock-policy/w-demo14/v1",
+    "version": 1,
+    "models": [
+      "DEMO-14"
+    ],
+    "effectiveFrom": "2025-01-01",
+    "effectiveToExclusive": "2026-01-01"
+  },
+  {
+    "path": "policies/warranty-demo14-v2.md",
+    "title": "DEMO-14 保修政策（第 2 版）",
+    "kind": "policy",
+    "sourceRef": "mock-policy/w-demo14/v2",
+    "version": 2,
+    "models": [
+      "DEMO-14"
+    ],
+    "effectiveFrom": "2026-01-01",
+    "effectiveToExclusive": null
+  },
+  {
+    "path": "policies/refund-v1.md",
+    "title": "退款申请政策（第 1 版）",
+    "kind": "policy",
+    "sourceRef": "mock-policy/refund/v1",
+    "version": 1,
+    "models": []
+  },
+  {
+    "path": "policies/repair-v1.md",
+    "title": "维修受理政策（第 1 版）",
+    "kind": "policy",
+    "sourceRef": "mock-policy/repair/v1",
+    "version": 1,
+    "models": []
+  },
+  {
+    "path": "manuals/demo14.md",
+    "title": "DEMO-14 笔记本简版操作手册",
+    "kind": "manual",
+    "sourceRef": "mock-manual/demo14",
+    "version": 1,
+    "models": [
+      "DEMO-14"
+    ]
+  },
+  {
+    "path": "manuals/demo-mouse.md",
+    "title": "DEMO-MOUSE 鼠标简版操作手册",
+    "kind": "manual",
+    "sourceRef": "mock-manual/demo-mouse",
+    "version": 1,
+    "models": [
+      "DEMO-MOUSE"
+    ]
+  },
+  {
+    "path": "cases/demo14-no-power.md",
+    "title": "DEMO-14 按电源键后指示灯不亮、无法开机",
+    "kind": "case",
+    "sourceRef": "mock-case/demo14-no-power",
+    "version": 1,
+    "models": [
+      "DEMO-14"
+    ]
+  },
+  {
+    "path": "cases/demo-mouse-intermittent.md",
+    "title": "DEMO-MOUSE 鼠标间歇断连或指针卡顿",
+    "kind": "case",
+    "sourceRef": "mock-case/demo-mouse-intermittent",
+    "version": 1,
+    "models": [
+      "DEMO-MOUSE"
+    ]
+  },
+  {
+    "path": "cases/wifi.md",
+    "title": "DEMO-14 笔记本无线网络反复掉线",
+    "kind": "case",
+    "sourceRef": "mock-case/wifi",
+    "version": 1,
+    "models": [
+      "DEMO-14"
+    ]
+  },
+  {
+    "path": "cases/charge.md",
+    "title": "DEMO-14 笔记本充电停在八成",
+    "kind": "case",
+    "sourceRef": "mock-case/charge",
+    "version": 1,
+    "models": [
+      "DEMO-14"
+    ]
+  },
+  {
+    "path": "cases/fan.md",
+    "title": "DEMO-14 笔记本空闲风扇噪声大",
+    "kind": "case",
+    "sourceRef": "mock-case/fan",
+    "version": 1,
+    "models": [
+      "DEMO-14"
+    ]
+  },
+  {
+    "path": "cases/touch.md",
+    "title": "DEMO-14 笔记本触摸板失灵",
+    "kind": "case",
+    "sourceRef": "mock-case/touch",
+    "version": 1,
+    "models": [
+      "DEMO-14"
+    ]
+  },
+  {
+    "path": "cases/clock.md",
+    "title": "DEMO-BOARD 主板断电后时钟重置",
+    "kind": "case",
+    "sourceRef": "mock-case/clock",
+    "version": 1,
+    "models": [
+      "DEMO-BOARD"
+    ]
+  },
+  {
+    "path": "cases/boot.md",
+    "title": "DEMO-BOARD 主板启动找不到硬盘",
+    "kind": "case",
+    "sourceRef": "mock-case/boot",
+    "version": 1,
+    "models": [
+      "DEMO-BOARD"
+    ]
+  },
+  {
+    "path": "cases/usb.md",
+    "title": "DEMO-BOARD 主板后置USB接口无响应",
+    "kind": "case",
+    "sourceRef": "mock-case/usb",
+    "version": 1,
+    "models": [
+      "DEMO-BOARD"
+    ]
+  },
+  {
+    "path": "cases/size.md",
+    "title": "DEMO-RAM 内存容量显示偏小",
+    "kind": "case",
+    "sourceRef": "mock-case/size",
+    "version": 1,
+    "models": [
+      "DEMO-RAM"
+    ]
+  },
+  {
+    "path": "cases/crash.md",
+    "title": "DEMO-RAM 内存升级后随机蓝屏",
+    "kind": "case",
+    "sourceRef": "mock-case/crash",
+    "version": 1,
+    "models": [
+      "DEMO-RAM"
+    ]
+  },
+  {
+    "path": "cases/speed.md",
+    "title": "DEMO-RAM 内存频率低于标称值",
+    "kind": "case",
+    "sourceRef": "mock-case/speed",
+    "version": 1,
+    "models": [
+      "DEMO-RAM"
+    ]
+  },
+  {
+    "path": "cases/blank.md",
+    "title": "DEMO-MONITOR 显示器提示无信号",
+    "kind": "case",
+    "sourceRef": "mock-case/blank",
+    "version": 1,
+    "models": [
+      "DEMO-MONITOR"
+    ]
+  },
+  {
+    "path": "cases/flicker.md",
+    "title": "DEMO-MONITOR 显示器高刷新率闪屏",
+    "kind": "case",
+    "sourceRef": "mock-case/flicker",
+    "version": 1,
+    "models": [
+      "DEMO-MONITOR"
+    ]
+  },
+  {
+    "path": "cases/color.md",
+    "title": "DEMO-MONITOR 显示器画面偏黄",
+    "kind": "case",
+    "sourceRef": "mock-case/color",
+    "version": 1,
+    "models": [
+      "DEMO-MONITOR"
+    ]
+  },
+  {
+    "path": "cases/repeat.md",
+    "title": "DEMO-KEYBOARD 键盘单击重复输入",
+    "kind": "case",
+    "sourceRef": "mock-case/repeat",
+    "version": 1,
+    "models": [
+      "DEMO-KEYBOARD"
+    ]
+  },
+  {
+    "path": "cases/layout.md",
+    "title": "DEMO-KEYBOARD 键盘符号错位",
+    "kind": "case",
+    "sourceRef": "mock-case/layout",
+    "version": 1,
+    "models": [
+      "DEMO-KEYBOARD"
+    ]
+  },
+  {
+    "path": "cases/radio.md",
+    "title": "DEMO-KEYBOARD 无线键盘无法配对",
+    "kind": "case",
+    "sourceRef": "mock-case/radio",
+    "version": 1,
+    "models": [
+      "DEMO-KEYBOARD"
+    ]
+  },
+  {
+    "path": "cases/wheel.md",
+    "title": "DEMO-MOUSE 鼠标滚轮反向跳动",
+    "kind": "case",
+    "sourceRef": "mock-case/wheel",
+    "version": 1,
+    "models": [
+      "DEMO-MOUSE"
+    ]
+  },
+  {
+    "path": "cases/double.md",
+    "title": "DEMO-MOUSE 鼠标单击变双击",
+    "kind": "case",
+    "sourceRef": "mock-case/double",
+    "version": 1,
+    "models": [
+      "DEMO-MOUSE"
+    ]
+  },
+  {
+    "path": "cases/slow.md",
+    "title": "DEMO-SSD 固态硬盘连续写入变慢",
+    "kind": "case",
+    "sourceRef": "mock-case/slow",
+    "version": 1,
+    "models": [
+      "DEMO-SSD"
+    ]
+  },
+  {
+    "path": "cases/mic.md",
+    "title": "DEMO-AUDIO 耳机麦克风录不到声音",
+    "kind": "case",
+    "sourceRef": "mock-case/mic",
+    "version": 1,
+    "models": [
+      "DEMO-AUDIO"
+    ]
+  },
+  {
+    "path": "policies/board-sign.md",
+    "title": "DEMO-BOARD 主板保修起算",
+    "kind": "policy",
+    "sourceRef": "mock-policy/board-sign",
+    "version": 1,
+    "models": [
+      "DEMO-BOARD"
+    ]
+  },
+  {
+    "path": "policies/ram-end.md",
+    "title": "DEMO-RAM 内存保修截止",
+    "kind": "policy",
+    "sourceRef": "mock-policy/ram-end",
+    "version": 1,
+    "models": [
+      "DEMO-RAM"
+    ]
+  },
+  {
+    "path": "policies/display-refund.md",
+    "title": "DEMO-MONITOR 显示器退款时限",
+    "kind": "policy",
+    "sourceRef": "mock-policy/display-refund",
+    "version": 1,
+    "models": [
+      "DEMO-MONITOR"
+    ]
+  },
+  {
+    "path": "policies/keys-refund.md",
+    "title": "DEMO-KEYBOARD 键盘退款范围",
+    "kind": "policy",
+    "sourceRef": "mock-policy/keys-refund",
+    "version": 1,
+    "models": [
+      "DEMO-KEYBOARD"
+    ]
+  },
+  {
+    "path": "policies/mouse-refund.md",
+    "title": "DEMO-MOUSE 鼠标退款复审",
+    "kind": "policy",
+    "sourceRef": "mock-policy/mouse-refund",
+    "version": 1,
+    "models": [
+      "DEMO-MOUSE"
+    ]
+  }
+]

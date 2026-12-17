@@ -1,0 +1,14 @@
+FROM node:24-bookworm-slim AS build
+WORKDIR /app
+COPY workbench/package*.json ./
+RUN npm ci
+COPY workbench/index.html workbench/vite.config.js workbench/tsconfig.json ./
+COPY workbench/src ./src
+RUN npm run build
+
+FROM node:24-bookworm-slim
+WORKDIR /app/workbench
+COPY --from=build /app/dist ./dist
+COPY workbench/server.mjs .
+COPY infra/demo/identity.mjs /app/infra/demo/identity.mjs
+CMD ["node", "server.mjs"]

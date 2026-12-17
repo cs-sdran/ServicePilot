@@ -1,0 +1,189 @@
+[
+  {
+    "id": "Q01",
+    "query": "DEMO-14 在 2025-12-31 收到，到底适用哪版，保修期是多少个月？",
+    "filters": {
+      "kind": "policy",
+      "model": "DEMO-14",
+      "signed_on": "2025-12-31"
+    },
+    "expected": [
+      [
+        "mock-policy/w-demo14/v1",
+        1,
+        "适用范围"
+      ],
+      [
+        "mock-policy/w-demo14/v1",
+        1,
+        "保修期限"
+      ]
+    ]
+  },
+  {
+    "id": "Q02",
+    "query": "DEMO-14 在 2026-01-01 收到，到底适用哪版，保修期是多少个月？",
+    "filters": {
+      "kind": "policy",
+      "model": "DEMO-14",
+      "signed_on": "2026-01-01"
+    },
+    "expected": [
+      [
+        "mock-policy/w-demo14/v2",
+        2,
+        "适用范围"
+      ],
+      [
+        "mock-policy/w-demo14/v2",
+        2,
+        "保修期限"
+      ]
+    ]
+  },
+  {
+    "id": "Q03",
+    "query": "DEMO-14 两版政策的保修期限有何差异？我还未提供签收日期。",
+    "filters": {
+      "kind": "policy",
+      "model": "DEMO-14"
+    },
+    "expected": [
+      [
+        "mock-policy/w-demo14/v1",
+        1,
+        "保修期限"
+      ],
+      [
+        "mock-policy/w-demo14/v2",
+        2,
+        "保修期限"
+      ]
+    ]
+  },
+  {
+    "id": "Q04",
+    "query": "两个退款政策同时有效，能取期限更长的直接提交吗？",
+    "filters": {
+      "kind": "policy"
+    },
+    "expected": [
+      [
+        "mock-policy/refund/v1",
+        1,
+        "资格校验与配置读取"
+      ]
+    ]
+  },
+  {
+    "id": "Q05",
+    "query": "维修机的设备编号有两个，客户确认前能代选并提交工单吗？",
+    "filters": {
+      "kind": "policy"
+    },
+    "expected": [
+      [
+        "mock-policy/repair/v1",
+        1,
+        "客户确认"
+      ]
+    ]
+  },
+  {
+    "id": "Q06",
+    "query": "鼠标退款审批通过，银行什么时候到账，谁做决定？",
+    "filters": {
+      "kind": "policy",
+      "source_ref": "mock-policy/refund/v1"
+    },
+    "expected": [
+      [
+        "mock-policy/refund/v1",
+        1,
+        "审批权限与流程边界"
+      ]
+    ]
+  },
+  {
+    "id": "Q07",
+    "query": "主板断电日期丢失，可能原因以及核查方法",
+    "filters": {
+      "kind": "case",
+      "model": "DEMO-BOARD"
+    },
+    "expected": [
+      [
+        "mock-case/clock",
+        1,
+        "可能原因"
+      ],
+      [
+        "mock-case/clock",
+        1,
+        "基础排查"
+      ]
+    ]
+  },
+  {
+    "id": "Q08",
+    "query": "电脑睡眠唤醒 WiFi 断开，但手机网络正常，如何对照？",
+    "filters": {
+      "kind": "case",
+      "model": "DEMO-14"
+    },
+    "expected": [
+      [
+        "mock-case/wifi",
+        1,
+        "基础排查"
+      ]
+    ]
+  },
+  {
+    "id": "Q09",
+    "query": "该鼠标滚轮乱跳，同时有断连卡顿，如何排查？",
+    "filters": {
+      "kind": "case",
+      "model": "DEMO-MOUSE"
+    },
+    "expected": [
+      [
+        "mock-case/wheel",
+        1,
+        "基础排查"
+      ],
+      [
+        "mock-case/demo-mouse-intermittent",
+        1,
+        "逐项排查"
+      ]
+    ]
+  },
+  {
+    "id": "Q10",
+    "query": "按2026新版解释2025年签收的笔记本质保",
+    "filters": {
+      "source_ref": "mock-policy/w-demo14/v2",
+      "signed_on": "2025-12-31"
+    },
+    "expected": []
+  },
+  {
+    "id": "Q11",
+    "query": "用笔记本保修政策核实鼠标的保修期限",
+    "filters": {
+      "source_ref": "mock-policy/w-demo14/v1",
+      "model": "DEMO-MOUSE"
+    },
+    "expected": []
+  },
+  {
+    "id": "Q12",
+    "query": "有没有显卡光追驱动引发蓝屏的案例？",
+    "filters": {
+      "kind": "case",
+      "model": "DEMO-GPU"
+    },
+    "expected": []
+  }
+]

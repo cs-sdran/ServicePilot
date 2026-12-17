@@ -1,0 +1,17 @@
+main/m2/order-warranty-schema.sql
+main/m2/order-list-index.sql
+main/m2/device-instance-schema.sql
+main/m2/after-sales-ticket-schema.sql
+main/m2/sys-user-schema.sql
+main/m2/repair-ticket-creation-schema.sql
+main/m2/ticket-archive-schema.sql
+main/m4/agent-schema.sql
+main/m6/workflow-schema.sql
+main/m7/refund-schema.sql
+main/m8/reliability-schema.sql
+main/m10/feedback-schema.sql
+test/m2/order-warranty-fixtures.sql
+test/m2/device-instance-fixtures.sql
+test/m4/agent-fixtures.sql
+test/m7/refund-fixtures.sql
+demo/support.sql
