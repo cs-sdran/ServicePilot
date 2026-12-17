@@ -38,6 +38,34 @@ docker compose --env-file infra/.env -f infra/compose.yaml ps
 
 页面显示保修到期日 `2026-12-09` 和政策依据 `mock-policy/w-demo14/v1 v1`。例如，2026-12-17 查询时显示「已过保」。状态按服务端的上海业务日期计算。点击 **查看执行记录** 可查看本次任务的 Trace ID 和节点耗时。
 
+## 工作台实拍
+
+以下界面截取自本地运行的 ServicePilot，使用演示订单和客户数据。
+
+### 客户咨询与保修结论
+
+![客户咨询界面，展示保修结论、到期日和引用的政策](workbench/screenshots/warranty.png)
+
+### 维修草稿与客户确认
+
+![维修草稿界面，展示设备序列号、故障分析、证据引用和确认建单按钮](workbench/screenshots/repair-confirmation.png)
+
+<details>
+<summary>Agent 执行记录与 Trace 瀑布图</summary>
+
+![执行记录界面，展示保修任务的节点顺序、耗时与事件状态](workbench/screenshots/trace.png)
+
+</details>
+
+<details>
+<summary>订单管理与数据看板</summary>
+
+![订单管理界面，展示通过 Java 接口加载的演示订单、筛选栏和查看明细入口](workbench/screenshots/orders.png)
+
+![数据看板界面，展示近期演示工单趋势、意图分布和执行指标](workbench/screenshots/dashboard.png)
+
+</details>
+
 ## 功能
 
 - **规则与证据** · Java 按订单项计算保修和退款资格，Agent 检索并引用政策，证据缺失时明确提示。
